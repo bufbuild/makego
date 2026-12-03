@@ -7,7 +7,7 @@ $(call _assert_var,CACHE_VERSIONS)
 $(call _assert_var,CACHE_BIN)
 
 # Settable
-# https://github.com/bufbuild/buf/releases 20261021 checked 20261203
+# https://github.com/bufbuild/buf/releases 20261203 checked 20261203
 BUF_VERSION ?= v1.76.0
 # Settable
 #
