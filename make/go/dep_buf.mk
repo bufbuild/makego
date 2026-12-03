@@ -8,7 +8,7 @@ $(call _assert_var,CACHE_BIN)
 
 # Settable
 # https://github.com/bufbuild/buf/releases 20261021 checked 20261021
-BUF_VERSION ?= v1.75.0
+BUF_VERSION ?= v1.76.0
 # Settable
 #
 # If set, this path will be installed every time someone depends on $(BUF)
