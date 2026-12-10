@@ -9,8 +9,8 @@ $(call _assert_var,CACHE_VERSIONS)
 $(call _assert_var,CACHE_BIN)
 
 # Settable
-# https://github.com/mikefarah/yq/releases 20240511 checked 20240524
-YQ_VERSION ?= v4.44.1
+# https://github.com/mikefarah/yq/releases 20261109 checked 20261210
+YQ_VERSION ?= v4.54.3
 
 ifeq ($(UNAME_OS),Darwin)
 YQ_OS := darwin

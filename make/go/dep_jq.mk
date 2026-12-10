@@ -9,8 +9,8 @@ $(call _assert_var,CACHE_VERSIONS)
 $(call _assert_var,CACHE_BIN)
 
 # Settable
-# https://jqlang.github.io/jq/download 20250701 checked 20250808
-JQ_VERSION ?= 1.8.1
+# https://jqlang.github.io/jq/download 20260620 checked 20261210
+JQ_VERSION ?= 1.8.2
 
 ifeq ($(UNAME_OS),Darwin)
 JQ_OS := macos
