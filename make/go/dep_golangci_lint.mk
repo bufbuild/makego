@@ -23,8 +23,8 @@ GOLANGCI_LINT_ARCH := $(UNAME_ARCH)
 endif
 
 # Settable
-# https://github.com/golangci/golangci-lint/releases 20260924 checked 20260924
-GOLANGCI_LINT_VERSION ?= v2.14.0
+# https://github.com/golangci/golangci-lint/releases 20261209 checked 20261210
+GOLANGCI_LINT_VERSION ?= v2.16.0
 
 GOLANGCI_LINT := $(CACHE_BIN)/golangci-lint
 
