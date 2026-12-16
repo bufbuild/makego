@@ -35,9 +35,12 @@ $(CACHE_VERSIONS)/yq/yq-$(YQ_VERSION):
 	@rm -f $(YQ)
 	@rm -rf $(dir $@)
 	@mkdir -p $(dir $@)
-	curl -sSL \
-		https://github.com/mikefarah/yq/releases/download/$(YQ_VERSION)/yq_$(YQ_OS)_$(YQ_ARCH) \
-		-o $@
+	$(eval YQ_TMP := $(shell mktemp -d))
+	$(call _assert_var,YQ_TMP)
+	curl -fsSL -o $(YQ_TMP)/yq \
+		https://github.com/mikefarah/yq/releases/download/$(YQ_VERSION)/yq_$(YQ_OS)_$(YQ_ARCH)
+	mv $(YQ_TMP)/yq $@
+	@rm -rf $(YQ_TMP)
 	@chmod +x $@
 	@test -x $@
 	@touch $@

@@ -33,9 +33,10 @@ $(CACHE_VERSIONS)/golangci-lint/golangci-lint-$(GOLANGCI_LINT_VERSION):
 	@rm -rf $(dir $@)
 	@mkdir -p $(dir $@)
 	$(eval GOLANGCI_LINT_TMP := $(shell mktemp -d))
+	$(call _assert_var,GOLANGCI_LINT_TMP)
 	curl -fsSL -o $(GOLANGCI_LINT_TMP)/golangci-lint.tar.gz \
 		https://github.com/golangci/golangci-lint/releases/download/$(GOLANGCI_LINT_VERSION)/golangci-lint-$(subst v,,$(GOLANGCI_LINT_VERSION))-$(GOLANGCI_LINT_OS)-$(GOLANGCI_LINT_ARCH).tar.gz
-	cd $(GOLANGCI_LINT_TMP); tar zxf golangci-lint.tar.gz --strip-components 1 && mv golangci-lint $@
+	cd $(GOLANGCI_LINT_TMP) && tar zxf golangci-lint.tar.gz --strip-components 1 && mv golangci-lint $@
 	@rm -rf $(GOLANGCI_LINT_TMP)
 	@chmod +x $@
 	@test -x $@
