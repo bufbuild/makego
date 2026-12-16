@@ -30,9 +30,12 @@ $(CACHE_VERSIONS)/jq/jq-$(JQ_VERSION):
 	@rm -f $(JQ)
 	@rm -rf $(dir $@)
 	@mkdir -p $(dir $@)
-	curl -sSL \
-		https://github.com/jqlang/jq/releases/download/jq-$(JQ_VERSION)/jq-$(JQ_OS)-$(JQ_ARCH) \
-		-o $@
+	$(eval JQ_TMP := $(shell mktemp -d))
+	$(call _assert_var,JQ_TMP)
+	curl -fsSL -o $(JQ_TMP)/jq \
+		https://github.com/jqlang/jq/releases/download/jq-$(JQ_VERSION)/jq-$(JQ_OS)-$(JQ_ARCH)
+	mv $(JQ_TMP)/jq $@
+	@rm -rf $(JQ_TMP)
 	@chmod +x $@
 	@test -x $@
 	@touch $@
